@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  MANAGER
+  USER
+}
+
+enum Position {
+  CENTER_MANAGER
+  ASSISTANT_CENTER_MANAGER
+  VOLUNTEER
+  STAFF
+  INTERN
+  NSS
+}
+
+model Region {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  districts District[]
+}
+
+model District {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String   @unique
+  regionId  String   @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  region  Region   @relation(fields: [regionId], references: [id])
+  centers Center[]
+}
+
+model Center {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  name       String   @unique
+  districtId String   @db.Uuid
+  address    String
+  gps        String   @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  district District @relation(fields: [districtId], references: [id])
+  users    Users[]
+}
+
+model Users {
+  id                   String  @id @default(uuid(7)) @db.Uuid
+  email                String  @unique
+  password             String
+  firstName            String
+  lastName             String
+  otherName            String?
+  contact              String  @unique
+  nationalId           String  @unique
+  qualification        String?
+  discipline           String?
+  contactPersonName    String?
+  contactPersonContact String?
+  avatar               String?
+  isActive             Boolean @default(false)
+  token                String?
+  phoneNumber          String? @unique
+  resume               String?
+  certificate          String?
+  otherDocuments       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  role      Role     @default(USER)
+  position  Position @default(VOLUNTEER)
+  centerId  String   @db.Uuid
+  center    Center   @relation(fields: [centerId], references: [id])
+}
