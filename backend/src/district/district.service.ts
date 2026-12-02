@@ -80,11 +80,7 @@ export class DistrictService {
   }
 
   async findAll(): Promise<District[]> {
-    const allDistrict = await this.prisma.district.findMany({
-      include: {
-        region: true,
-      },
-    })
+    const allDistrict = await this.prisma.district.findMany()
     if (!allDistrict) throw new NotFoundException(`Districts data not found`)
     return allDistrict;
   }

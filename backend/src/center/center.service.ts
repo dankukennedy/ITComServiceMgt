@@ -37,61 +37,79 @@ export class CenterService {
     return newCenter;
   }
 
-  async createMany(createManyCentersDto: CreateManyCentersDto,
-  ): Promise<{ createdCount: number; skippedExisting: string[] }> {
-    const uniqueCenters = [
-      ...new Map(
-        createManyCentersDto.centers.map((center) => [center.name.trim(), {
-          ...center,
-          name: center.name.trim(),
-        }]),
-      ).values(),
-    ];
+  async createMany(
+    createManyCentersDto: CreateManyCentersDto): Promise<{ createdCount: number; skippedExisting: string[] }> {
+    const uniqueMap = new Map<
+      string,
+      { name: string; districtId: string; address: string; gps: string }
+    >();
 
-    const districtIds = [...new Set(uniqueCenters.map((d) => d.districtId))];
-    const existingDistricts = await this.prisma.center.findMany({
+    for (const center of createManyCentersDto.centers) {
+      const trimmedName = center.name.trim();
+      const key = trimmedName.toLowerCase();
+      if (!uniqueMap.has(key)) {
+        uniqueMap.set(key, {
+          name: trimmedName,
+          districtId: center.districtId.trim(),
+          address: center.address.trim(),
+          gps: center.gps.trim(),
+        });
+      }
+    }
+
+    const uniqueCenters = [...uniqueMap.values()];
+    const districtIds = [...new Set(uniqueCenters.map((c) => c.districtId))];
+
+    const existingDistricts = await this.prisma.district.findMany({
       where: { id: { in: districtIds } },
       select: { id: true },
     });
-    const validDistrictIds = new Set(existingDistricts.map((r) => r.id));
-    const missingDistrictIds = districtIds.filter((id) => !validDistrictIds.has(id));
+
+    const validDistrictIds = new Set(existingDistricts.map((d) => d.id));
+    const missingDistrictIds = districtIds.filter(
+      (id) => !validDistrictIds.has(id),
+    );
 
     if (missingDistrictIds.length > 0) {
       throw new BadRequestException(
-        `Invalid regionId(s): ${missingDistrictIds.join(', ')}`,
+        `Invalid districtId(s): ${missingDistrictIds.join(', ')}`,
       );
     }
 
     const existingCenters = await this.prisma.center.findMany({
-      where: { name: { in: uniqueCenters.map((d) => d.name) } },
+      where: {
+        name: {
+          in: uniqueCenters.map((c) => c.name),
+          mode: 'insensitive',
+        },
+      },
       select: { name: true },
     });
 
-    const existingNames = new Set(existingCenters.map((d) => d.name));
+    const existingLowerNames = new Set(
+      existingCenters.map((c) => c.name.trim().toLowerCase()),
+    );
+    const skippedExisting = existingCenters.map((c) => c.name);
     const centersToCreate = uniqueCenters.filter(
-      (d) => !existingNames.has(d.name),
+      (c) => !existingLowerNames.has(c.name.toLowerCase()),
     );
 
     try {
       const created =
         centersToCreate.length > 0
           ? await this.prisma.center.createMany({
-            data: centersToCreate.map((d) => ({
-              name: d.name,
-              districtId: d.districtId,
-              address: d.address,
-              gps: d.gps
-            })),
+            data: centersToCreate,
             skipDuplicates: true,
           })
           : { count: 0 };
 
       return {
         createdCount: created.count,
-        skippedExisting: [...existingNames],
+        skippedExisting,
       };
-    } catch {
-      throw new InternalServerErrorException('Bulk district creation failed');
+    } catch (error) {
+      //this.logger.error('Bulk center creation failed', error);
+      throw new InternalServerErrorException('Bulk center creation failed');
     }
   }
 

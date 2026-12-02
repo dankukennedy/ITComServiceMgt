@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, ValidationPipe, Http
 import { CenterService } from './center.service.js';
 import { CreateCenterDto } from './dto/create-center.dto.js';
 import { UpdateCenterDto } from './dto/update-center.dto.js';
+import { CreateManyCentersDto } from './dto/create-many-dto.js';
 
 @Controller('center')
 export class CenterController {
@@ -12,10 +13,18 @@ export class CenterController {
     return this.centerService.create(createCenterDto);
   }
 
+  @Post('bulk')
+  async createMany(@Body(ValidationPipe) createManyCentersDto: CreateManyCentersDto) {
+    return this.centerService.createMany(createManyCentersDto);
+  }
+
+
   @Get()
   async findAll() {
     return this.centerService.findAll();
   }
+
+ 
 
   @Get(':id')
   async findOne(@Param('id') id: string) {
