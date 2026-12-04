@@ -29,7 +29,7 @@ export class MeterController {
   }
 
   @Delete(':id')
-  async remove(@Param('id') id: string): Promise<string>  {
+  async remove(@Param('id') id: string): Promise<Meter>  {
     return this.meterService.remove(id);
   }
 }

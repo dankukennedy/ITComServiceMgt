@@ -7,7 +7,7 @@ import {
 import { CreateMeterDto } from './dto/create-meter.dto.js';
 import { UpdateMeterDto } from './dto/update-meter.dto.js';
 import { PrismaService } from '../database/database.service.js';
-import { Meter } from '../../generated/prisma/index.js';
+import { Meter, Prisma } from '../../generated/prisma/index.js';
 
 @Injectable()
 export class MeterService {
@@ -19,21 +19,28 @@ export class MeterService {
       where: { name },
     });
     if (!nameExist) throw new ConflictException(`Meter name already exist`);
-    const meter = await this.prisma.meter.create({
-      data: createMeterDto,
-    });
-    if (!meter)
-      throw new InternalServerErrorException(`Meter name creation fail`);
-    return meter;
+
+    try {
+      return await this.prisma.meter.create({
+        data: createMeterDto
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002' ) {
+        throw new ConflictException(`Meter with name "${name}" already exists`,        );
+      }
+      throw new InternalServerErrorException('Failed to create Meter');
+    }
+
   }
 
   async findAll(): Promise<Meter[]> {
-    const findAll = await this.prisma.meter.findMany();
-    if (!findAll) throw new NotFoundException(`No meter record`);
-    return findAll;
+    return await this.prisma.meter.findMany({
+      orderBy: { createdAt: 'desc' },
+     });
   }
 
   async findOne(id: string): Promise<Meter> {
+    await this.findOne(id)
     const findMeter = await this.prisma.meter.findUnique({
       where: { id },
     });
@@ -43,26 +50,39 @@ export class MeterService {
   }
 
   async update(id: string, updateMeterDto: UpdateMeterDto): Promise<Meter> {
-    const findMeter = await this.prisma.meter.findUnique({
-      where: { id },
-    });
-    if (!findMeter)
-      throw new NotFoundException(`Meter with id: ${id} not found `);
-    const updateMeter = await this.prisma.meter.update({
-      where:{id},
-      data: updateMeterDto
-    });
-    if(!updateMeter) throw new InternalServerErrorException(`Error Occurred meter not updated with id:${id}`)
-    return updateMeter;
+    await this.findOne(id); // Throws NotFoundException (404) if Meter does not exist
+
+    try {
+      return await this.prisma.meter.update({
+        where: { id },
+        data: updateMeterDto,
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        if (error.code === 'P2002') {
+          throw new ConflictException(`Meter with name "${updateMeterDto.name}" already exists`,
+          );
+        }
+        if (error.code === 'P2025') {
+          throw new NotFoundException(`Meter with ID "${id}" not found`);
+        }
+      }
+
+      throw new InternalServerErrorException(`Failed to update Meter "${id}"`);
+    }
   }
 
-  async remove(id: string): Promise<string> {
-    const findMeter = await this.prisma.meter.findFirst({
+  async remove(id: string): Promise<Meter> {
+    await this.findOne(id);
+  try {
+       return  await this.prisma.meter.delete({
       where: { id },
     });
-    if (!findMeter)
-      throw new NotFoundException(`Meter with id: ${id} not found `);
+  } catch (error) {
+    throw new InternalServerErrorException(`Failed to delete Meter "${id}"`);
 
-    return ` Meter deleted Successfully`;
+    }
   }
+
+
 }
