@@ -31,7 +31,7 @@ export class UserController {
   }
 
   @Delete(':id')
-  async remove(@Param('id') id: string):Promise<{message:string}> {
+  async remove(@Param('id') id: string): Promise<Users> {
     return this.userService.remove(id);
   }
 }
