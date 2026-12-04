@@ -10,8 +10,6 @@ import { PrismaModule } from './database/database.module.js';
 import { RegionModule } from './region/region.module.js';
 import { DistrictModule } from './district/district.module.js';
 import { CenterModule } from './center/center.module.js';
-import { WaterModule } from './water/water.module.js';
-import { PowerModule } from './power/power.module.js';
 import { ItemModule } from './item/item.module.js';
 import { NoticeModule } from './notice/notice.module.js';
 import { TrainingModule } from './training/training.module.js';
@@ -28,6 +26,7 @@ import { InteriorGalleryModule } from './interior-gallery/interior-gallery.modul
 import { ExteriorGalleryModule } from './exterior-gallery/exterior-gallery.module.js';
 import { MessagesModule } from './messages/messages.module.js';
 import { AiChatBotModule } from './ai-chat-bot/ai-chat-bot.module.js';
+import { MeterModule } from './meter/meter.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -47,8 +46,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     RegionModule,
     DistrictModule,
     CenterModule,
-    WaterModule,
-    PowerModule,
     ItemModule,
     NoticeModule,
     TrainingModule,
@@ -65,6 +62,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ExteriorGalleryModule,
     MessagesModule,
     AiChatBotModule,
+    MeterModule,
   ],
   controllers: [AppController, AuthController],
   providers: [AppService, AuthService],
