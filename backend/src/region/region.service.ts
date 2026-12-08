@@ -163,7 +163,7 @@ export class RegionService {
     return existingRegion;
   }
 
-  async removeAll(): Promise<{ message: string, deletedCount: number }> {
+  async removeAll(): Promise<{ deletedCount: number; message: string }> {
     try {
       const deleted = await this.prisma.region.deleteMany();
       if (deleted.count === 0) throw new NotFoundException(`No data available to be deleted`)
