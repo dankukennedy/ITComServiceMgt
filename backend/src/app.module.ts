@@ -10,7 +10,6 @@ import { PrismaModule } from './database/database.module.js';
 import { RegionModule } from './region/region.module.js';
 import { DistrictModule } from './district/district.module.js';
 import { CenterModule } from './center/center.module.js';
-import { ItemModule } from './item/item.module.js';
 import { NoticeModule } from './notice/notice.module.js';
 import { TrainingModule } from './training/training.module.js';
 import { InternetModule } from './internet/internet.module.js';
@@ -27,6 +26,7 @@ import { ExteriorGalleryModule } from './exterior-gallery/exterior-gallery.modul
 import { MessagesModule } from './messages/messages.module.js';
 import { AiChatBotModule } from './ai-chat-bot/ai-chat-bot.module.js';
 import { MeterModule } from './meter/meter.module.js';
+import { AssetModule } from './asset/asset.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -46,7 +46,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     RegionModule,
     DistrictModule,
     CenterModule,
-    ItemModule,
+    AssetModule,
     NoticeModule,
     TrainingModule,
     InternetModule,
