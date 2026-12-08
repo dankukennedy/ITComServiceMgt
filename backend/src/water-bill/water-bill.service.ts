@@ -6,7 +6,7 @@ import { PrismaService } from '../database/database.service.js';
 @Injectable()
 export class WaterBillService {
   constructor (private readonly prisma: PrismaService) { }
- 
+
   async create(createWaterBillDto: CreateWaterBillDto) {
     return 'This action adds a new waterBill';
   }
