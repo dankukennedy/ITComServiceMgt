@@ -99,10 +99,11 @@ export class RegionService {
   }
 
   async update(id: string, updateRegionDto: UpdateRegionDto): Promise<Region> {
-    const region = await this.prisma.region.findUnique({
-      where: { id }
+   await this.findOne(id)
+    const existingRegion = await this.prisma.region.findUnique({
+      where: { id },
     });
-    if (!region) throw new NotFoundException(`region with ${id} not found`);
+    if (!existingRegion) throw new NotFoundException(`region with ${id} not found`)
     const updatedRegion = this.prisma.region.update({
       where: { id },
       data: updateRegionDto
@@ -149,16 +150,17 @@ export class RegionService {
     };
   }
 
-  async remove(id: string): Promise<string> {
-    const region = await this.prisma.region.findUnique({
-      where: { id }
+  async remove(id: string): Promise<Region> {
+    await this.findOne(id)
+    const existingRegion = await this.prisma.region.findUnique({
+      where: { id },
     });
-    if (!region) throw new NotFoundException(`region with ${id} not found`);
+    if (!existingRegion) throw new NotFoundException(`region with ${id} not found`);
     const deleted = this.prisma.region.delete({
       where: { id }
     });
     if (!deleted) throw new NotFoundException(`No data available to be deleted`)
-    return ` Region deleted successfully`;
+    return existingRegion;
   }
 
   async removeAll(): Promise<{ message: string, deletedCount: number }> {
