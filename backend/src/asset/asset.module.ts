@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { ItemService } from './asset.service.js';
-import { ItemController } from './asset.controller.js';
+import { AssetService } from './asset.service.js';
+import { AssetController } from './asset.controller.js';
 
 @Module({
-  controllers: [ItemController],
-  providers: [ItemService],
+  controllers: [AssetController],
+  providers: [AssetService],
 })
-export class ItemModule {}
+export class AssetModule {}

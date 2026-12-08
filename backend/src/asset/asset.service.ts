@@ -82,6 +82,7 @@ export class AssetService {
        }
       throw new InternalServerErrorException(`Failed to delete Asset "${id}"`);
       }
+
     }
 
 }
