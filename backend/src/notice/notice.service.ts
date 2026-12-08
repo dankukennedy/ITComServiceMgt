@@ -1,26 +1,29 @@
 import { Injectable } from '@nestjs/common';
 import { CreateNoticeDto } from './dto/create-notice.dto.js';
 import { UpdateNoticeDto } from './dto/update-notice.dto.js';
+import { PrismaService } from '../database/database.service.js';
 
 @Injectable()
 export class NoticeService {
-  create(createNoticeDto: CreateNoticeDto) {
+  constructor (private readonly prisma: PrismaService) { }
+
+  async  create(createNoticeDto: CreateNoticeDto) {
     return 'This action adds a new notice';
   }
 
-  findAll() {
+  async findAll() {
     return `This action returns all notice`;
   }
 
-  findOne(id: number) {
+  async findOne(id:string) {
     return `This action returns a #${id} notice`;
   }
 
-  update(id: number, updateNoticeDto: UpdateNoticeDto) {
+  async update(id:string, updateNoticeDto: UpdateNoticeDto) {
     return `This action updates a #${id} notice`;
   }
 
-  remove(id: number) {
+  async  remove(id:string) {
     return `This action removes a #${id} notice`;
   }
 }

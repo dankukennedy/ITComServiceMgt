@@ -8,27 +8,27 @@ export class ExteriorGalleryController {
   constructor(private readonly exteriorGalleryService: ExteriorGalleryService) {}
 
   @Post()
-  create(@Body() createExteriorGalleryDto: CreateExteriorGalleryDto) {
+    async  create(@Body() createExteriorGalleryDto: CreateExteriorGalleryDto) {
     return this.exteriorGalleryService.create(createExteriorGalleryDto);
   }
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.exteriorGalleryService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.exteriorGalleryService.findOne(+id);
+    async  findOne(@Param('id') id: string) {
+    return this.exteriorGalleryService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateExteriorGalleryDto: UpdateExteriorGalleryDto) {
-    return this.exteriorGalleryService.update(+id, updateExteriorGalleryDto);
+  async update(@Param('id') id: string, @Body() updateExteriorGalleryDto: UpdateExteriorGalleryDto) {
+    return this.exteriorGalleryService.update(id, updateExteriorGalleryDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.exteriorGalleryService.remove(+id);
+  async remove(@Param('id') id: string) {
+    return this.exteriorGalleryService.remove(id);
   }
 }

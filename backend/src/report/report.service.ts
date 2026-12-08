@@ -1,26 +1,29 @@
 import { Injectable } from '@nestjs/common';
 import { CreateReportDto } from './dto/create-report.dto.js';
 import { UpdateReportDto } from './dto/update-report.dto.js';
+import { PrismaService } from '../database/database.service.js';
 
 @Injectable()
 export class ReportService {
-  create(createReportDto: CreateReportDto) {
+  constructor (private readonly prisma: PrismaService) { }
+ 
+  async create(createReportDto: CreateReportDto) {
     return 'This action adds a new report';
   }
 
-  findAll() {
+  async  findAll() {
     return `This action returns all report`;
   }
 
-  findOne(id: number) {
+  async findOne(id: string) {
     return `This action returns a #${id} report`;
   }
 
-  update(id: number, updateReportDto: UpdateReportDto) {
+  async  update(id: string, updateReportDto: UpdateReportDto) {
     return `This action updates a #${id} report`;
   }
 
-  remove(id: number) {
+  async remove(id: string) {
     return `This action removes a #${id} report`;
   }
 }

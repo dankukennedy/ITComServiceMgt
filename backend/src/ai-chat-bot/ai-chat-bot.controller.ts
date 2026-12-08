@@ -8,27 +8,27 @@ export class AiChatBotController {
   constructor(private readonly aiChatBotService: AiChatBotService) {}
 
   @Post()
-  create(@Body() createAiChatBotDto: CreateAiChatBotDto) {
+  async create(@Body() createAiChatBotDto: CreateAiChatBotDto) {
     return this.aiChatBotService.create(createAiChatBotDto);
   }
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.aiChatBotService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  async findOne(@Param('id') id: string) {
     return this.aiChatBotService.findOne(+id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateAiChatBotDto: UpdateAiChatBotDto) {
+  async update(@Param('id') id: string, @Body() updateAiChatBotDto: UpdateAiChatBotDto) {
     return this.aiChatBotService.update(+id, updateAiChatBotDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  async remove(@Param('id') id: string) {
     return this.aiChatBotService.remove(+id);
   }
 }

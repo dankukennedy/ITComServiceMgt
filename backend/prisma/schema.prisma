@@ -92,7 +92,7 @@ model Meter {
   updatedAt DateTime @updatedAt
 }
 
-model Item {
+model Asset {
    id                   String  @id @default(uuid(7)) @db.Uuid
    name String
    type String

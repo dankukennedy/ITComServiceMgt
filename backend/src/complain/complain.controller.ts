@@ -8,27 +8,27 @@ export class ComplainController {
   constructor(private readonly complainService: ComplainService) {}
 
   @Post()
-  create(@Body() createComplainDto: CreateComplainDto) {
+  async create(@Body() createComplainDto: CreateComplainDto) {
     return this.complainService.create(createComplainDto);
   }
 
   @Get()
-  findAll() {
+    async findAll() {
     return this.complainService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.complainService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    return this.complainService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateComplainDto: UpdateComplainDto) {
-    return this.complainService.update(+id, updateComplainDto);
+  async update(@Param('id') id: string, @Body() updateComplainDto: UpdateComplainDto) {
+    return this.complainService.update(id, updateComplainDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.complainService.remove(+id);
+  async remove(@Param('id') id: string) {
+    return this.complainService.remove(id);
   }
 }

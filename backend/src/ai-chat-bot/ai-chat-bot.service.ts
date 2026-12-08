@@ -1,26 +1,29 @@
 import { Injectable } from '@nestjs/common';
 import { CreateAiChatBotDto } from './dto/create-ai-chat-bot.dto.js';
 import { UpdateAiChatBotDto } from './dto/update-ai-chat-bot.dto.js';
+import { PrismaService } from '../database/database.service.js';
 
 @Injectable()
 export class AiChatBotService {
-  create(createAiChatBotDto: CreateAiChatBotDto) {
+  constructor (private readonly prisma: PrismaService) { }
+
+ async create(createAiChatBotDto: CreateAiChatBotDto) {
     return 'This action adds a new aiChatBot';
   }
 
-  findAll() {
+  async findAll() {
     return `This action returns all aiChatBot`;
   }
 
-  findOne(id: number) {
+  async findOne(id: number) {
     return `This action returns a #${id} aiChatBot`;
   }
 
-  update(id: number, updateAiChatBotDto: UpdateAiChatBotDto) {
+  async  update(id: number, updateAiChatBotDto: UpdateAiChatBotDto) {
     return `This action updates a #${id} aiChatBot`;
   }
 
-  remove(id: number) {
+  async remove(id: number) {
     return `This action removes a #${id} aiChatBot`;
   }
 }

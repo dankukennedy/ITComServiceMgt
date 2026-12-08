@@ -8,27 +8,27 @@ export class InternetController {
   constructor(private readonly internetService: InternetService) {}
 
   @Post()
-  create(@Body() createInternetDto: CreateInternetDto) {
+    async create(@Body() createInternetDto: CreateInternetDto) {
     return this.internetService.create(createInternetDto);
   }
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.internetService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.internetService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    return this.internetService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateInternetDto: UpdateInternetDto) {
-    return this.internetService.update(+id, updateInternetDto);
+  async update(@Param('id') id: string, @Body() updateInternetDto: UpdateInternetDto) {
+    return this.internetService.update(id, updateInternetDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.internetService.remove(+id);
+  async remove(@Param('id') id: string) {
+    return this.internetService.remove(id);
   }
 }

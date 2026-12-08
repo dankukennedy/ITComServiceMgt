@@ -1,26 +1,29 @@
 import { Injectable } from '@nestjs/common';
 import { CreateInternetDto } from './dto/create-internet.dto.js';
 import { UpdateInternetDto } from './dto/update-internet.dto.js';
+import { PrismaService } from '../database/database.service.js';
 
 @Injectable()
 export class InternetService {
-  create(createInternetDto: CreateInternetDto) {
+  constructor (private readonly prisma: PrismaService) { }
+
+  async create(createInternetDto: CreateInternetDto) {
     return 'This action adds a new internet';
   }
 
-  findAll() {
+  async findAll() {
     return `This action returns all internet`;
   }
 
-  findOne(id: number) {
+  async findOne(id: string) {
     return `This action returns a #${id} internet`;
   }
 
-  update(id: number, updateInternetDto: UpdateInternetDto) {
+  async update(id: string, updateInternetDto: UpdateInternetDto) {
     return `This action updates a #${id} internet`;
   }
 
-  remove(id: number) {
+  async remove(id: string) {
     return `This action removes a #${id} internet`;
   }
 }

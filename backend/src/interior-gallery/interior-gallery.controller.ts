@@ -8,27 +8,27 @@ export class InteriorGalleryController {
   constructor(private readonly interiorGalleryService: InteriorGalleryService) {}
 
   @Post()
-  create(@Body() createInteriorGalleryDto: CreateInteriorGalleryDto) {
+    async  create(@Body() createInteriorGalleryDto: CreateInteriorGalleryDto) {
     return this.interiorGalleryService.create(createInteriorGalleryDto);
   }
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.interiorGalleryService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.interiorGalleryService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    return this.interiorGalleryService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateInteriorGalleryDto: UpdateInteriorGalleryDto) {
-    return this.interiorGalleryService.update(+id, updateInteriorGalleryDto);
+  async update(@Param('id') id: string, @Body() updateInteriorGalleryDto: UpdateInteriorGalleryDto) {
+    return this.interiorGalleryService.update(id, updateInteriorGalleryDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.interiorGalleryService.remove(+id);
+    async remove(@Param('id') id: string) {
+    return this.interiorGalleryService.remove(id);
   }
 }

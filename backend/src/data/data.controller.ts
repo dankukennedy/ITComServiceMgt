@@ -8,27 +8,27 @@ export class DataController {
   constructor(private readonly dataService: DataService) {}
 
   @Post()
-  create(@Body() createDatumDto: CreateDatumDto) {
+  async create(@Body() createDatumDto: CreateDatumDto) {
     return this.dataService.create(createDatumDto);
   }
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.dataService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.dataService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    return this.dataService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateDatumDto: UpdateDatumDto) {
-    return this.dataService.update(+id, updateDatumDto);
+    async update(@Param('id') id: string, @Body() updateDatumDto: UpdateDatumDto) {
+    return this.dataService.update(id, updateDatumDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.dataService.remove(+id);
+  async remove(@Param('id') id: string) {
+    return this.dataService.remove(id);
   }
 }

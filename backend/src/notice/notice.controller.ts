@@ -8,27 +8,27 @@ export class NoticeController {
   constructor(private readonly noticeService: NoticeService) {}
 
   @Post()
-  create(@Body() createNoticeDto: CreateNoticeDto) {
+    async  create(@Body() createNoticeDto: CreateNoticeDto) {
     return this.noticeService.create(createNoticeDto);
   }
 
   @Get()
-  findAll() {
+    async  findAll() {
     return this.noticeService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.noticeService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    return this.noticeService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateNoticeDto: UpdateNoticeDto) {
-    return this.noticeService.update(+id, updateNoticeDto);
+    async  update(@Param('id') id: string, @Body() updateNoticeDto: UpdateNoticeDto) {
+    return this.noticeService.update(id, updateNoticeDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.noticeService.remove(+id);
+  async remove(@Param('id') id: string) {
+    return this.noticeService.remove(id);
   }
 }

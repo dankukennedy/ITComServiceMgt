@@ -1,6 +1,6 @@
 import { IsNotEmpty, IsString, MinLength } from "class-validator";
 
-export class CreateItemDto {
+export class CreateAssetDto {
     @IsNotEmpty()
     @IsString()
     @MinLength(2)

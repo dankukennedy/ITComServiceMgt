@@ -8,27 +8,27 @@ export class PowerBillController {
   constructor(private readonly powerBillService: PowerBillService) {}
 
   @Post()
-  create(@Body() createPowerBillDto: CreatePowerBillDto) {
+    async  create(@Body() createPowerBillDto: CreatePowerBillDto) {
     return this.powerBillService.create(createPowerBillDto);
   }
 
   @Get()
-  findAll() {
+    async  findAll() {
     return this.powerBillService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.powerBillService.findOne(+id);
+    async  findOne(@Param('id') id: string) {
+    return this.powerBillService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePowerBillDto: UpdatePowerBillDto) {
-    return this.powerBillService.update(+id, updatePowerBillDto);
+  async update(@Param('id') id: string, @Body() updatePowerBillDto: UpdatePowerBillDto) {
+    return this.powerBillService.update(id, updatePowerBillDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.powerBillService.remove(+id);
+    async  remove(@Param('id') id: string) {
+    return this.powerBillService.remove(id);
   }
 }
