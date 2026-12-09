@@ -67,7 +67,6 @@ export class MeterService {
           throw new NotFoundException(`Meter with ID "${id}" not found`);
         }
       }
-
       throw new InternalServerErrorException(`Failed to update Meter "${id}"`);
     }
   }

@@ -5,6 +5,7 @@ import { PrismaService } from '../database/database.service.js';
 import { Prisma, Region } from '../../generated/prisma/index.js';
 import { CreateManyRegionsDto } from './dto/create-many-region.dto.js';
 import { UpdateManyRegionsDto } from './dto/update-many-regions.dto.js';
+import { PrismaClientExtends } from '@prisma/client/extension';
 
 @Injectable()
 export class RegionService {
@@ -17,13 +18,18 @@ export class RegionService {
     })
 
     if (existedRegionName) throw new ConflictException(`region with ${name} existed already`)
+    try {
+      return this.prisma.region.create({
+        data: createRegionDto
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ConflictException(`Region with name "${name}" already exists`,);
+      }
+      throw new InternalServerErrorException(`Error Occurred Region not created`)
 
-    const createRegion = this.prisma.region.create({
-      data: createRegionDto
-    });
-    if (!createRegion) throw new InternalServerErrorException(`Error Occurred Region not created`)
+    }
 
-    return createRegion
   }
 
   async createMany(createManyRegionsDto: CreateManyRegionsDto): Promise<{ createdCount: number; skippedExisting: string[] }> {
