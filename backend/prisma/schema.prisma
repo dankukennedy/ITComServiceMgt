@@ -23,6 +23,18 @@ enum Position {
   NSS
 }
 
+enum PaymentMethod {
+  MOBILE_MONEY
+  BANK_TRANSFER
+  CASH
+}
+
+enum PaymentStatus {
+  PAID
+  UNPAID
+  OVERDUE
+}
+
 model Region {
   id        String   @id @default(uuid(7)) @db.Uuid
   name      String   @unique
@@ -83,6 +95,8 @@ model Users {
   position  Position @default(VOLUNTEER)
   centerId  String   @db.Uuid
   center    Center   @relation(fields: [centerId], references: [id])
+
+  powers Power[]
 }
 
 model Meter {
@@ -90,6 +104,23 @@ model Meter {
   name      String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  powers Power[]
+}
+
+model Power {
+  id            String        @id @default(uuid(7)) @db.Uuid
+  userId        String
+  meterId       String
+  monthlyBill   String
+  paymentMethod PaymentMethod @default(CASH)
+  paymentStatus PaymentStatus @default(UNPAID)
+  receipt       String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user  Users @relation(fields: [userId], references: [id])
+  meter Meter @relation(fields: [meterId], references: [id])
 }
 
 model Asset {
