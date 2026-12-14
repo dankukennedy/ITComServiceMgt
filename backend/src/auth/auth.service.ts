@@ -13,31 +13,7 @@ export class AuthService {
         private readonly jwtService: JwtService
     ) { }
 
-    async signUp() {
-        return { message: 'User signed up successfully' };
-    }
-
-    // async login() {
-        
-    //     //TODO: Check if user exists
-    //     const user = await this.UserModel.findOne({ email });
-    //     if (!user) {
-    //         throw new UnauthorizedException('Invalid credentials');
-    //     }
-    //     //TODO: Check if password is correct
-    //     const isPasswordValid = await bcrypt.compare(password, user.password);
-    //     if (!isPasswordValid) {
-    //         throw new UnauthorizedException('Invalid credentials');
-    //     }
-    //     //TODO: Generate JWT token
-
-    //     const tokens = await this.generateUserTokens(user._id.toString());
-    //     return {
-    //         ...tokens,
-    //         userId: user._id,
-    //     }
-    // }
-    async signIn(loginDto: LoginDto) {
+    async logIn(loginDto: LoginDto) {
         const { email, password } = loginDto;
         //TODO: Check user with email
         const user = await this.prisma.users.findFirst({
@@ -58,12 +34,13 @@ export class AuthService {
 
 
     async refreshTokens(refreshToken: string) {
+        //TODO: Find Token and refresh it
         const token = await this.prisma.refreshToken.findFirst({
             where: { token: refreshToken ,
             expiryDate: { gte: new Date() }
             },
         })
-
+        //TODO: Check if Token exist
         if (!token) {
             throw new UnauthorizedException("Refresh Token is Invalid")
         }
@@ -71,11 +48,11 @@ export class AuthService {
     }
 
 
-    async generateUserTokens(userId: any) {
+    async generateUserTokens(userId: string) {
         const accessToken = await this.jwtService.signAsync(
             { userId }, { expiresIn: '1h' }
         );
-        const refreshToken = uuidv4();
+        const refreshToken = uuidv4() as string;
 
         await this.storeRefreshToken(refreshToken, userId)
         return {
@@ -96,6 +73,23 @@ export class AuthService {
             data:{expiryDate,token,//upsert: true
             }
         })
+    }
+
+    async forgotPassword () {
+
+    }
+
+    async resetPassword (){
+
+    }
+
+    async requestPasswordReset(){
+
+    }
+
+    //Admin Zone
+    async adminResetPassword(){
+
     }
 
 }
