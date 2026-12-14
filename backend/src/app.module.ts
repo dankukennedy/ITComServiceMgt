@@ -27,6 +27,9 @@ import { MessagesModule } from './messages/messages.module.js';
 import { AiChatBotModule } from './ai-chat-bot/ai-chat-bot.module.js';
 import { MeterModule } from './meter/meter.module.js';
 import { AssetModule } from './asset/asset.module.js';
+import { JwtModule } from '@nestjs/jwt';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import config, { Config } from './config/config.js'
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -39,6 +42,19 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'backend',
+    }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      cache: true,
+      load: [config],
+    }),
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService<Config>) => ({
+        secret: configService.get('jwt.secret', { infer: true }),
+      }),
+      global: true,
+      inject: [ConfigService],
     }),
     UserModule,
     PrismaModule,
