@@ -1,15 +1,17 @@
 import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '../database/database.service.js';
 import { LoginDto } from './dto/login.dto.js';
-import bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { v4 as uuidv4 } from 'uuid'
+import { PasswordService } from '../password/password.service.js';
+
 
 
 @Injectable()
 export class AuthService {
     constructor (
         private readonly prisma: PrismaService,
+        private readonly passwordService: PasswordService,
         private readonly jwtService: JwtService
     ) { }
 
@@ -24,9 +26,13 @@ export class AuthService {
             throw new UnauthorizedException('Invalid credentials');
         }
         //TODO: Check if password is correct
-        const isPasswordValid = await bcrypt.compare(password, user.password);
+         const isPasswordValid = await this.passwordService.verifyPassword(
+            user.password,
+            password,
+        );
         if (!isPasswordValid) {
             throw new UnauthorizedException('Invalid credentials');
+
         }
         //TODO: Generate JWT token
         const tokens = await this.generateUserTokens(user.id.toString());

@@ -30,6 +30,8 @@ import { AssetModule } from './asset/asset.module.js';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import config, { Config } from './config/config.js'
+import { PasswordService } from './password/password.service.js';
+import { PasswordModule } from './password/password.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -80,8 +82,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     MessagesModule,
     AiChatBotModule,
     MeterModule,
+    PasswordModule,
   ],
   controllers: [AppController, AuthController],
-  providers: [AppService, AuthService],
+  providers: [AppService, AuthService, PasswordService],
 })
 export class AppModule {}

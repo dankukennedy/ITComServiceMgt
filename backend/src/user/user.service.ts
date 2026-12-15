@@ -5,15 +5,18 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
-import bcrypt from 'bcrypt';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../database/database.service.js';
 import { Prisma, Users } from '../../generated/prisma/index.js';
+import { PasswordService } from '../password/password.service.js';
 
 @Injectable()
 export class UserService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly passwordService: PasswordService,
+    private readonly prisma: PrismaService
+  ) {}
 
   async create(createUserDto: CreateUserDto): Promise<Users> {
     const { email, contact, nationalId, password } = createUserDto;
@@ -45,7 +48,7 @@ export class UserService {
       }
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await this.passwordService.hashPassword(password);
 
     try {
       return await this.prisma.users.create({
@@ -93,7 +96,7 @@ export class UserService {
     };
 
     if (updateUserDto.password) {
-      dataToUpdate.password = await bcrypt.hash(updateUserDto.password, 10);
+      dataToUpdate.password = await this.passwordService.hashPassword(updateUserDto.password);
     }
 
     try {
