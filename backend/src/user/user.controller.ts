@@ -25,14 +25,14 @@ import { Public } from '../decorator/public.decorator.js';
 export class UserController {
   constructor (private readonly userService: UserService) { }
 
-  @Public()
+ @Public()
   @Post('signup')
   async signup(@Body(ValidationPipe) createUserDto: CreateUserDto): Promise<Users> {
     return this.userService.create(createUserDto);
   }
 
   @Roles(Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER)
-  @Post()
+  @Post('create')
   async create(
     @Body(ValidationPipe) createUserDto: CreateUserDto,
     @Req() req: Request & { user: ActiveUser },
