@@ -15,6 +15,7 @@ enum Role {
 }
 
 enum Position {
+  REGIONAL_MANAGER
   CENTER_MANAGER
   ASSISTANT_CENTER_MANAGER
   VOLUNTEER
@@ -42,6 +43,7 @@ model Region {
   updatedAt DateTime @updatedAt
 
   districts District[]
+  users     Users[]
 }
 
 model District {
@@ -53,6 +55,7 @@ model District {
 
   region  Region   @relation(fields: [regionId], references: [id])
   centers Center[]
+  users   Users[]
 }
 
 model Center {
@@ -93,8 +96,13 @@ model Users {
   updatedAt DateTime @updatedAt
   role      Role     @default(USER)
   position  Position @default(VOLUNTEER)
-  centerId  String   @db.Uuid
-  center    Center   @relation(fields: [centerId], references: [id])
+
+  regionId   String?   @db.Uuid
+  region     Region?   @relation(fields: [regionId], references: [id])
+  districtId String?   @db.Uuid
+  district   District? @relation(fields: [districtId], references: [id])
+  centerId   String?   @db.Uuid
+  center     Center?   @relation(fields: [centerId], references: [id])
 
   powers Power[]
 }

@@ -1,39 +1,60 @@
-import { IsBoolean, IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, Matches, MinLength } from "class-validator";
+import {
+    IsBoolean,
+    IsEmail,
+    IsEnum,
+    IsNotEmpty,
+    IsOptional,
+    IsString,
+    IsUUID,
+    Matches,
+    MinLength,
+} from 'class-validator';
+import { Role, Position } from '../../../generated/prisma/index.js';
 
- export class CreateUserDto {
-     @IsString()
-     @IsNotEmpty()
-     centerId: string
+export class CreateUserDto {
+    @IsUUID()
+    @IsOptional()
+    regionId?: string;
+
+    @IsUUID()
+    @IsOptional()
+    districtId?: string;
+
+    @IsUUID()
+    @IsOptional()
+    centerId?: string;
 
     @IsString()
-    @IsNotEmpty()
+    @IsNotEmpty({ message: 'First name is required' })
     firstName: string;
 
     @IsString()
-    @IsNotEmpty()
+    @IsNotEmpty({ message: 'Last name is required' })
     lastName: string;
 
     @IsString()
     @IsOptional()
     otherName?: string;
 
-    @IsEmail()
-    @IsNotEmpty()
+    @IsEmail({}, { message: 'Please provide a valid email address' })
+    @IsNotEmpty({ message: 'Email is required' })
     @MinLength(6)
     email: string;
 
     @IsString()
-    @IsNotEmpty()
-    @MinLength(8)
-    @Matches(/^(?=.*[a-zA-Z])(?=.*[0-9])/, { message: 'Password must be at least 8 characters long and contain at least one letter and one number', })
+    @IsNotEmpty({ message: 'Password is required' })
+    @MinLength(8, { message: 'Password must be at least 8 characters long' })
+    @Matches(/^(?=.*[a-zA-Z])(?=.*[0-9])/, {
+        message: 'Password must contain at least one letter and one number',
+    })
     password: string;
 
     @IsString()
-    @IsOptional()
+    @IsNotEmpty({ message: 'Contact is required' })
     contact: string;
 
     @IsString()
-    @IsOptional()
+    @IsNotEmpty({ message: 'National ID is required' })
     nationalId: string;
 
     @IsString()
@@ -65,8 +86,8 @@ import { IsBoolean, IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, Matches, 
     resume?: string;
 
     @IsBoolean()
-    @IsNotEmpty({ message: 'isActive is required' })
-    isActive: boolean;
+    @IsOptional()
+    isActive?: boolean;
 
     @IsString()
     @IsOptional()
@@ -80,11 +101,11 @@ import { IsBoolean, IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, Matches, 
     @IsOptional()
     otherDocuments?: string;
 
-    @IsEnum(['SUPER_ADMIN', 'ADMIN', 'USER', 'MANAGER'], { message: 'Role must be either SUPER_ADMIN, ADMIN, USER, or MANAGER' })
-    @IsNotEmpty({ message: 'Role is required' })
-    role: 'SUPER_ADMIN' | 'ADMIN' | 'USER' | 'MANAGER';
+    @IsEnum(Role)
+    @IsOptional()
+    role?: Role;
 
-    @IsEnum(['CENTER_MANAGER', 'ASSISTANT_CENTER_MANAGER', 'VOLUNTEER', 'STAFF', 'INTERN', 'NSS'])
+    @IsEnum(Position, { message: 'Position must be a valid Position enum value' })
     @IsNotEmpty({ message: 'Position is required' })
-    position: 'CENTER_MANAGER' | 'ASSISTANT_CENTER_MANAGER' | 'VOLUNTEER' | 'STAFF' | 'INTERN' | 'NSS';
+    position: Position;
 }
