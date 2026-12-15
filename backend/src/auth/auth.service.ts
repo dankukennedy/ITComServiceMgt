@@ -16,7 +16,7 @@ export class AuthService {
     async logIn(loginDto: LoginDto) {
         const { email, password } = loginDto;
         //TODO: Check user with email
-        const user = await this.prisma.users.findFirst({
+        const user = await this.prisma.users.findUnique({
             where:{email}
         })
         //TODO: Check if user with email existed
@@ -28,7 +28,12 @@ export class AuthService {
         if (!isPasswordValid) {
             throw new UnauthorizedException('Invalid credentials');
         }
-        return { message: 'User signed in successfully' };
+        //TODO: Generate JWT token
+        const tokens = await this.generateUserTokens(user.id.toString());
+        return {
+            ...tokens,
+            userId: user.id,
+        }
     }
 
 
@@ -60,21 +65,25 @@ export class AuthService {
             refreshToken
         }
     }
-
     async storeRefreshToken(token: string, userId: string): Promise<void> {
         const expiryDate = new Date();
         expiryDate.setDate(expiryDate.getDate() + 3);
-        const userToken = await this.prisma.refreshToken.findFirst({
-            where:{userId}
-        })
-        if (!userToken) throw new NotFoundException(`User with token not found`)
-        await this.prisma.refreshToken.update({
-            where:{id:userToken.id},
-            data:{expiryDate,token,//upsert: true
-            }
-        })
-    }
 
+        const existingToken = await this.prisma.refreshToken.findFirst({
+            where: { userId },
+        });
+
+        if (existingToken) {
+            await this.prisma.refreshToken.update({
+                where: { id: existingToken.id },
+                data: { token, expiryDate },
+            });
+        } else {
+            await this.prisma.refreshToken.create({
+                data: { userId, token, expiryDate },
+            });
+        }
+    }
     async forgotPassword () {
 
     }

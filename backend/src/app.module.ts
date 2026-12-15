@@ -56,6 +56,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       global: true,
       inject: [ConfigService],
     }),
+
     UserModule,
     PrismaModule,
     AuthModule,

@@ -16,7 +16,7 @@ export class AuthController {
 
     // POST Login
     @Post('login') //auth/login
-    async login(@Body() loginDto: LoginDto) {
+    async login(@Req() req: Request, @Body() loginDto: LoginDto) {
         return this.authService.logIn(loginDto);
     }
 

@@ -102,7 +102,7 @@ model Users {
 model RefreshToken {
   id         String   @id @default(uuid(7)) @db.Uuid
   token      String
-  userId     String
+  userId     String   @db.Uuid
   expiryDate DateTime
 }
 
@@ -117,8 +117,8 @@ model Meter {
 
 model Power {
   id            String        @id @default(uuid(7)) @db.Uuid
-  userId        String
-  meterId       String
+  userId        String        @db.Uuid
+  meterId       String        @db.Uuid
   monthlyBill   String
   paymentMethod PaymentMethod @default(CASH)
   paymentStatus PaymentStatus @default(UNPAID)
