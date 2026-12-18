@@ -18,7 +18,7 @@ export class MeterService {
     const nameExist = await this.prisma.meter.findUnique({
       where: { name },
     });
-    if (!nameExist) throw new ConflictException(`Meter name already exist`);
+    if (nameExist) throw new ConflictException(`Meter name already exist`);
 
     try {
       return await this.prisma.meter.create({

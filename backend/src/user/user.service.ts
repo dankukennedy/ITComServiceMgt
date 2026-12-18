@@ -125,7 +125,7 @@ export class UserService {
     if (nationalIdExisted) {
       throw new ConflictException(`User with nationalId "${nationalId}" already exists`);
     }
-    
+
 
     const hashedPassword = await this.passwordService.hashPassword(password);
 

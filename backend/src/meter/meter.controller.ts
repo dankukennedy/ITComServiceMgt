@@ -1,9 +1,14 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ValidationPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ValidationPipe, UseGuards } from '@nestjs/common';
 import { MeterService } from './meter.service.js';
 import { CreateMeterDto } from './dto/create-meter.dto.js';
 import { UpdateMeterDto } from './dto/update-meter.dto.js';
-import { Meter } from '../../generated/prisma/index.js';
+import { Meter, Role } from '../../generated/prisma/index.js';
+import { AuthGuard } from '../guard/auth.guard.js';
+import { RolesGuard } from '../guard/roles.guard.js';
+import { Roles } from '../decorator/roles.decorator.js';
 
+//@UseGuards(AuthGuard, RolesGuard)
+//@Roles(Role.SUPER_ADMIN)
 @Controller('meter')
 export class MeterController {
   constructor(private readonly meterService: MeterService) {}
