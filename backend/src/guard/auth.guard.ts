@@ -81,7 +81,6 @@ export class AuthGuard implements CanActivate {
             Logger.error(errorMessage);
             throw new UnauthorizedException('Invalid Token');
         }
-
         return true;
     }
 
