@@ -44,7 +44,6 @@ export class AssetService {
     if (!asset) {
       throw new NotFoundException(`Asset with ID "${id}" not found`);
     }
-
     return asset;
   }
 
