@@ -24,7 +24,6 @@ export class RolesGuard implements CanActivate {
         if (!user || !requiredRoles.includes(user.role)) {
             throw new ForbiddenException('Insufficient permissions');
         }
-
         return true;
     }
 }
