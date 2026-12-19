@@ -40,7 +40,6 @@ export class AssetService {
     const asset = await this.prisma.asset.findUnique({
       where: { id },
     });
-
     if (!asset) {
       throw new NotFoundException(`Asset with ID "${id}" not found`);
     }
