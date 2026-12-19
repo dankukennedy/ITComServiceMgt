@@ -77,7 +77,6 @@ export class TrainingService {
       }
       throw new InternalServerErrorException(`Failed to delete Training "${id}"`);
     }
-
   }
 
 
