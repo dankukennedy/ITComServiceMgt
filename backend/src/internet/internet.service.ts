@@ -8,6 +8,7 @@ export class InternetService {
   constructor (private readonly prisma: PrismaService) { }
 
   async create(createInternetDto: CreateInternetDto) {
+    
     return 'This action adds a new internet';
   }
 

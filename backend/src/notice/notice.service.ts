@@ -33,7 +33,7 @@ export class NoticeService {
   }
 
   async findOne(id: string): Promise<Notice> {
-    const findNotice =await this.prisma.notice.findUnique({
+    const findNotice = await this.prisma.notice.findUnique({
       where:{id}
     })
     if(!findNotice) throw new NotFoundException(`Notice not found with id: ${id}`)

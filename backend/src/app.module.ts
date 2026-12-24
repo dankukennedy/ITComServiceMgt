@@ -32,6 +32,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import config, { Config } from './config/config.js'
 import { PasswordService } from './password/password.service.js';
 import { PasswordModule } from './password/password.module.js';
+import { AncillaryModule } from './ancillary/ancillary.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -83,6 +84,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AiChatBotModule,
     MeterModule,
     PasswordModule,
+    AncillaryModule,
   ],
   controllers: [AppController, AuthController],
   providers: [AppService, AuthService, PasswordService],
