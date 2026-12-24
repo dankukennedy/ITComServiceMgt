@@ -67,8 +67,13 @@ model Center {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  district District @relation(fields: [districtId], references: [id])
-  users    Users[]
+  district    District     @relation(fields: [districtId], references: [id])
+  users       Users[]
+  powers      Power[]
+  waters      Water[]
+  reports     Report[]
+  dataBundles DataBundle[]
+  complaints  Complaint[]
 }
 
 model Users {
@@ -104,7 +109,11 @@ model Users {
   centerId   String?   @db.Uuid
   center     Center?   @relation(fields: [centerId], references: [id])
 
-  powers Power[]
+  powers      Power[]
+  waters      Water[]
+  reports     Report[]
+  dataBundles DataBundle[]
+  complaints  Complaint[]
 }
 
 model RefreshToken {
@@ -121,12 +130,15 @@ model Meter {
   updatedAt DateTime @updatedAt
 
   powers Power[]
+  waters Water[]
 }
 
 model Power {
-  id            String        @id @default(uuid(7)) @db.Uuid
-  userId        String        @db.Uuid
-  meterId       String        @db.Uuid
+  id       String @id @default(uuid(7)) @db.Uuid
+  userId   String @db.Uuid
+  meterId  String @db.Uuid
+  centerId String @db.Uuid
+
   monthlyBill   String
   paymentMethod PaymentMethod @default(CASH)
   paymentStatus PaymentStatus @default(UNPAID)
@@ -134,8 +146,27 @@ model Power {
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
-  user  Users @relation(fields: [userId], references: [id])
-  meter Meter @relation(fields: [meterId], references: [id])
+  center Center @relation(fields: [centerId], references: [id])
+  user   Users  @relation(fields: [userId], references: [id])
+  meter  Meter  @relation(fields: [meterId], references: [id])
+}
+
+model Water {
+  id       String @id @default(uuid(7)) @db.Uuid
+  userId   String @db.Uuid
+  meterId  String @db.Uuid
+  centerId String @db.Uuid
+
+  monthlyBill   String
+  paymentMethod PaymentMethod @default(CASH)
+  paymentStatus PaymentStatus @default(UNPAID)
+  receipt       String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  center Center @relation(fields: [centerId], references: [id])
+  user   Users  @relation(fields: [userId], references: [id])
+  meter  Meter  @relation(fields: [meterId], references: [id])
 }
 
 model Asset {
@@ -168,15 +199,65 @@ model Notice {
 }
 
 model Ancillary {
-  id          String   @id @default(uuid(7)) @db.Uuid
-  name        String   @unique
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Internet {
+  id          String       @id @default(uuid(7)) @db.Uuid
+  name        String       @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  dataBundles DataBundle[]
+}
+
+model Report {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String   @unique
+  userId    String   @db.Uuid
+  centerId  String   @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  center Center @relation(fields: [centerId], references: [id])
+  user   Users  @relation(fields: [userId], references: [id])
+}
+
+model DataBundle {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  internetId String   @db.Uuid
+  userId     String   @db.Uuid
+  centerId   String   @db.Uuid
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  center   Center   @relation(fields: [centerId], references: [id])
+  user     Users    @relation(fields: [userId], references: [id])
+  internet Internet @relation(fields: [internetId], references: [id])
+}
+
+model Complaint {
   id          String   @id @default(uuid(7)) @db.Uuid
-  name        String   @unique
+  title       String
+  description String
+  userId      String   @db.Uuid
+  centerId    String   @db.Uuid
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  center Center @relation(fields: [centerId], references: [id])
+  user   Users  @relation(fields: [userId], references: [id])
+}
+
+model RealTransaction {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  category      String
+  unitPrice     Float
+  quantity      Int
+  total        Float
+  paymentMethod PaymentMethod @default(CASH)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
