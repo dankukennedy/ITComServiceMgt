@@ -365,7 +365,7 @@ model Attendance {
   training    Training     @relation(fields: [trainingId], references: [id])
 }
 
-model Rooms{
+model Room{
   id        String   @id @default(uuid(7)) @db.Uuid
   name      String   @unique
   createdAt DateTime @default(now())
