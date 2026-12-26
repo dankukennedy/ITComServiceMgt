@@ -1,1 +1,8 @@
-export class CreateRoomDto {}
+import { IsNotEmpty, IsString, MinLength } from "class-validator";
+
+export class CreateRoomDto {
+    @IsString()
+    @IsNotEmpty()
+    @MinLength(2)
+    name: string;
+}
