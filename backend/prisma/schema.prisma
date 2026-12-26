@@ -14,6 +14,11 @@ enum Role {
   USER
 }
 
+enum Disability {
+  YES
+  NO
+}
+
 enum Position {
   REGIONAL_MANAGER
   CENTER_MANAGER
@@ -34,6 +39,36 @@ enum PaymentStatus {
   PAID
   UNPAID
   OVERDUE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+}
+
+enum CompletionStatus {
+  COMPLETED
+  INCOMPLETE
+}
+
+enum InventoryStatus {
+  AVAILABLE
+  IN_USE
+  FAULTY
+  DAMAGED
+  LOST
+  UNDER_MAINTENANCE
+  DECOMMISSIONED
+}
+
+enum Stationed {
+  HALL
+  COMPUTER_LAB
+  MANAGERS_OFFICE
+  TRAINING_ROOM
+  SERVER_ROOM
+  LIBRARY
+  STORAGE_ROOM
 }
 
 model Region {
@@ -67,13 +102,16 @@ model Center {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  district    District     @relation(fields: [districtId], references: [id])
-  users       Users[]
-  powers      Power[]
-  waters      Water[]
-  reports     Report[]
-  dataBundles DataBundle[]
-  complaints  Complaint[]
+  district         District          @relation(fields: [districtId], references: [id])
+  users            Users[]
+  powers           Power[]
+  waters           Water[]
+  reports          Report[]
+  dataBundles      DataBundle[]
+  complaints       Complaint[]
+  realTransactions RealTransaction[]
+  participants     Participants[]
+  inventories      Inventory[]
 }
 
 model Users {
@@ -109,11 +147,13 @@ model Users {
   centerId   String?   @db.Uuid
   center     Center?   @relation(fields: [centerId], references: [id])
 
-  powers      Power[]
-  waters      Water[]
-  reports     Report[]
-  dataBundles DataBundle[]
-  complaints  Complaint[]
+  powers           Power[]
+  waters           Water[]
+  reports          Report[]
+  dataBundles      DataBundle[]
+  complaints       Complaint[]
+  realTransactions RealTransaction[]
+  inventories      Inventory[]
 }
 
 model RefreshToken {
@@ -170,24 +210,49 @@ model Water {
 }
 
 model Asset {
-  id        String   @id @default(uuid(7)) @db.Uuid
-  name      String
-  type      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String      @id @default(uuid(7)) @db.Uuid
+  name        String
+  type        String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  inventories Inventory[]
 
   @@unique([name, type])
 }
 
+model Inventory {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  assetId      String          @db.Uuid
+  centerId     String          @db.Uuid
+  userId       String          @db.Uuid
+  serialNumber String
+  description  String
+  tag          String
+  model        String
+  stationed    Stationed       @default(STORAGE_ROOM)
+  manufacturer String
+  status       InventoryStatus @default(AVAILABLE)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  center Center @relation(fields: [centerId], references: [id])
+  user   Users  @relation(fields: [userId], references: [id])
+  asset  Asset  @relation(fields: [assetId], references: [id])
+
+  @@unique([serialNumber])
+}
+
 model Training {
-  id          String   @id @default(uuid(7)) @db.Uuid
-  name        String   @unique
-  sponsors    String
-  description String
-  startDate   String
-  endDate     String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String         @id @default(uuid(7)) @db.Uuid
+  name         String         @unique
+  sponsors     String
+  description  String
+  startDate    String
+  endDate      String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  participants Participants[]
+  attendances  Attendance[]
 }
 
 model Notice {
@@ -252,12 +317,57 @@ model Complaint {
 }
 
 model RealTransaction {
-  id        String   @id @default(uuid(7)) @db.Uuid
+  id            String        @id @default(uuid(7)) @db.Uuid
   category      String
   unitPrice     Float
   quantity      Int
-  total        Float
+  total         Float
+  userId        String        @db.Uuid
+  centerId      String        @db.Uuid
   paymentMethod PaymentMethod @default(CASH)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  center Center @relation(fields: [centerId], references: [id])
+  user   Users  @relation(fields: [userId], references: [id])
+}
+
+model Participants {
+  id            String     @id @default(uuid(7)) @db.Uuid
+  name          String
+  contact       String
+  centerId      String     @db.Uuid
+  disability    Disability @default(NO)
+  trainingId    String     @db.Uuid
+  dob           String
+  qualification String
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  center      Center       @relation(fields: [centerId], references: [id])
+  training    Training     @relation(fields: [trainingId], references: [id])
+  attendances Attendance[]
+}
+
+model Attendance {
+  id               String           @id @default(uuid(7)) @db.Uuid
+  participantId    String           @db.Uuid
+  trainingId       String           @db.Uuid
+  completionStatus CompletionStatus @default(INCOMPLETE)
+  participation    AttendanceStatus @default(ABSENT)
+  marks            Int?
+  attendanceDate   String
+  certNumber       String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  participant Participants @relation(fields: [participantId], references: [id])
+  training    Training     @relation(fields: [trainingId], references: [id])
+}
+
+model Rooms{
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
