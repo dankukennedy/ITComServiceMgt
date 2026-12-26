@@ -112,6 +112,7 @@ model Center {
   realTransactions RealTransaction[]
   participants     Participants[]
   inventories      Inventory[]
+  galleries        Gallery[]
 }
 
 model Users {
@@ -154,6 +155,7 @@ model Users {
   complaints       Complaint[]
   realTransactions RealTransaction[]
   inventories      Inventory[]
+  galleries        Gallery[]
 }
 
 model RefreshToken {
@@ -365,9 +367,25 @@ model Attendance {
   training    Training     @relation(fields: [trainingId], references: [id])
 }
 
-model Room{
+model Room {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  galleries Gallery[]
+}
+
+model Gallery {
   id        String   @id @default(uuid(7)) @db.Uuid
   name      String   @unique
+  roomId    String   @db.Uuid
+  roomUrl   String
+  centerId  String   @db.Uuid
+  userId    String   @db.Uuid
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  room   Room   @relation(fields: [roomId], references: [id])
+  center Center @relation(fields: [centerId], references: [id])
+  user   Users  @relation(fields: [userId], references: [id])
 }
