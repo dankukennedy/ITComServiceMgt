@@ -33,6 +33,8 @@ import config, { Config } from './config/config.js'
 import { PasswordService } from './password/password.service.js';
 import { PasswordModule } from './password/password.module.js';
 import { AncillaryModule } from './ancillary/ancillary.module.js';
+import { RoomModule } from './room/room.module.js';
+import { GalleryModule } from './gallery/gallery.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -85,6 +87,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     MeterModule,
     PasswordModule,
     AncillaryModule,
+    RoomModule,
+    GalleryModule,
   ],
   controllers: [AppController, AuthController],
   providers: [AppService, AuthService, PasswordService],
