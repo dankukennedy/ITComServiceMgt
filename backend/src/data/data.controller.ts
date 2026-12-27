@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { DataService } from './data.service.js';
-import { CreateDatumDto } from './dto/create-datum.dto.js';
-import { UpdateDatumDto } from './dto/update-datum.dto.js';
+import { CreateDatumDto } from './dto/create-data.dto.js';
+import { UpdateDatumDto } from './dto/update-data.dto.js';
 
 @Controller('data')
 export class DataController {

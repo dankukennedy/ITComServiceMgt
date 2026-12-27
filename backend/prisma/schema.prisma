@@ -294,7 +294,7 @@ model Report {
 
 model DataBundle {
   id         String   @id @default(uuid(7)) @db.Uuid
-  internetId String   @db.Uuid
+  internetId String   @db.Uuid 
   userId     String   @db.Uuid
   centerId   String   @db.Uuid
   createdAt  DateTime @default(now())
