@@ -1,26 +1,29 @@
 import { Injectable } from '@nestjs/common';
 import { CreateGalleryDto } from './dto/create-gallery.dto.js';
 import { UpdateGalleryDto } from './dto/update-gallery.dto.js';
+import { PrismaService } from '../database/database.service.js';
 
 @Injectable()
 export class GalleryService {
-  create(createGalleryDto: CreateGalleryDto) {
+  constructor (private readonly prisma: PrismaService) { }
+
+  async create(createGalleryDto: CreateGalleryDto) {
     return 'This action adds a new gallery';
   }
 
-  findAll() {
+  async findAll() {
     return `This action returns all gallery`;
   }
 
-  findOne(id: number) {
+  async findOne(id: number) {
     return `This action returns a #${id} gallery`;
   }
 
-  update(id: number, updateGalleryDto: UpdateGalleryDto) {
+  async update(id: number, updateGalleryDto: UpdateGalleryDto) {
     return `This action updates a #${id} gallery`;
   }
 
-  remove(id: number) {
+  async remove(id: number) {
     return `This action removes a #${id} gallery`;
   }
 }
