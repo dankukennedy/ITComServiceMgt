@@ -32,17 +32,17 @@ export class RoomService {
     });
   }
 
-  async findOne(id: number): Promise<Room> {
+  async findOne(id: string): Promise<Room> {
     const findRoom = await this.prisma.room.findUnique({
       where: { id }
     });
     if (!findRoom) {
-      throw new InternalServerErrorException(`Room with ID ${id} not found`);
+      throw new NotFoundException(`Room with ID ${id} not found`);
     }
     return findRoom;
   }
 
-  async update(id: number, updateRoomDto: UpdateRoomDto): Promise<Room> {
+  async update(id: string, updateRoomDto: UpdateRoomDto): Promise<Room> {
     await this.findOne(id); // Ensure the room exists before updating
 
     try {
@@ -63,7 +63,7 @@ export class RoomService {
     }
   }
 
-  async remove(id: number): Promise<Room> {
+  async remove(id: string): Promise<Room> {
     await this.findOne(id); // Ensure the room exists before removing
     try {
       return await this.prisma.room.delete({
