@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, InternalServerErrorException } from '@nestjs/common';
+import { ConflictException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { CreateRoomDto } from './dto/create-room.dto.js';
 import { UpdateRoomDto } from './dto/update-room.dto.js';
 import { PrismaService } from '../database/database.service.js';
@@ -26,19 +26,56 @@ export class RoomService {
     }
   }
 
-  async findAll(): Promise<Room> {
-    return `This action returns all room`;
+  async findAll(): Promise<Room[]> {
+    return await this.prisma.room.findMany({
+      orderBy:{createdAt:'desc'}
+    });
   }
 
-  async findOne(id: number) {
-    return `This action returns a #${id} room`;
+  async findOne(id: number): Promise<Room> {
+    const findRoom = await this.prisma.room.findUnique({
+      where: { id }
+    });
+    if (!findRoom) {
+      throw new InternalServerErrorException(`Room with ID ${id} not found`);
+    }
+    return findRoom;
   }
 
-  async update(id: number, updateRoomDto: UpdateRoomDto) {
-    return `This action updates a #${id} room`;
+  async update(id: number, updateRoomDto: UpdateRoomDto): Promise<Room> {
+    await this.findOne(id); // Ensure the room exists before updating
+
+    try {
+      return await this.prisma.room.update({
+        where: { id },
+        data: updateRoomDto
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        if (error.code === 'P2002') {
+          throw new ConflictException(`Room with name "${updateRoomDto.name}" already exists`);
+        }
+        if (error.code === 'P2025') {
+          throw new NotFoundException(`Room with ID "${id}" not found`);
+        }
+      }
+      throw new InternalServerErrorException(`Error occurred while updating room`);
+    }
   }
 
-  async remove(id: number) {
-    return `This action removes a #${id} room`;
+  async remove(id: number): Promise<Room> {
+    await this.findOne(id); // Ensure the room exists before removing
+    try {
+      return await this.prisma.room.delete({
+        where: { id }
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        if (error.code === 'P2025') {
+          throw new NotFoundException(`Room with ID "${id}" not found`);
+        }
+      }
+      throw new InternalServerErrorException(`Error occurred while removing room`);
+    }
   }
 }
