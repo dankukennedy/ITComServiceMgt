@@ -32,7 +32,6 @@ export class InternetService {
     });
   }
 
-
   async findOne(id: string): Promise<Internet> {
     const findInternet = await this.prisma.internet.findUnique({
       where: { id }
