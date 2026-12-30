@@ -8,7 +8,7 @@ import { DataBundle, Prisma } from '../../generated/prisma/client.js';
 export class DataService {
   constructor (private readonly prisma: PrismaService) { }
 
-  async create(createDataDto: CreateDataDto):Promise<DataBundle> {
+  async create(userId:string, centerId:string, createDataDto: CreateDataDto):Promise<DataBundle> {
     const { internetId } = createDataDto
     const internetExisted = await this.prisma.internet.findUnique({
       where:{id:internetId}
@@ -16,7 +16,11 @@ export class DataService {
     if (!internetExisted) throw new NotFoundException(`Internet with ID "${internetId}" not found`);
     try {
       return await this.prisma.dataBundle.create({
-        data:createDataDto
+        data:{
+          ...createDataDto,
+          userId,
+          centerId
+        }
       })
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {

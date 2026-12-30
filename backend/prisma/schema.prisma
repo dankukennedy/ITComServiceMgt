@@ -272,14 +272,6 @@ model Ancillary {
   updatedAt DateTime @updatedAt
 }
 
-model Internet {
-  id          String       @id @default(uuid(7)) @db.Uuid
-  name        String       @unique
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  dataBundles DataBundle[]
-}
-
 model Report {
   id        String   @id @default(uuid(7)) @db.Uuid
   name      String   @unique
@@ -291,6 +283,15 @@ model Report {
   center Center @relation(fields: [centerId], references: [id])
   user   Users  @relation(fields: [userId], references: [id])
 }
+
+model Internet {
+  id          String       @id @default(uuid(7)) @db.Uuid
+  name        String       @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  dataBundles DataBundle[]
+}
+
 
 model DataBundle {
   id         String   @id @default(uuid(7)) @db.Uuid

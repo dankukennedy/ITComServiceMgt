@@ -1,15 +1,15 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { DataService } from './data.service.js';
-import { CreateDatumDto } from './dto/create-data.dto.js';
-import { UpdateDatumDto } from './dto/update-data.dto.js';
+import { CreateDataDto,} from './dto/create-data.dto.js';
+import { UpdateDataDto } from './dto/update-data.dto.js';
 
 @Controller('data')
 export class DataController {
   constructor(private readonly dataService: DataService) {}
 
   @Post()
-  async create(@Body() createDatumDto: CreateDatumDto) {
-    return this.dataService.create(createDatumDto);
+  async create(@Body() createDataDto: CreateDataDto) {
+    return this.dataService.create(createDataDto);
   }
 
   @Get()
@@ -23,8 +23,8 @@ export class DataController {
   }
 
   @Patch(':id')
-    async update(@Param('id') id: string, @Body() updateDatumDto: UpdateDatumDto) {
-    return this.dataService.update(id, updateDatumDto);
+    async update(@Param('id') id: string, @Body() updateDataDto: UpdateDataDto) {
+    return this.dataService.update(id, updateDataDto);
   }
 
   @Delete(':id')
